@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tarjetas de presentación | Francisco Leocadio</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #04060d;
+      --text: #e8f1ff;
+      --muted: #8ea4c4;
+      --cyan: #22d3ee;
+      --violet: #a78bfa;
+      --cyan-dark: #0891b2;
+      --ink: #07101f;
+      --mono: ui-monospace, "Cascadia Code", "Fira Code", Consolas, monospace;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+      /* Medidas de imprenta */
+      --trim-w: 88.9mm;  /* 3.5 in */
+      --trim-h: 50.8mm;  /* 2 in */
+      --bleed: 3mm;
+      --mark-len: 4mm;
+      --mark-gap: 1mm;
+      /* Distancia del borde de la hoja al corte: sangrado + separación + marca */
+      --paper-margin: calc(var(--bleed) + var(--mark-gap) + var(--mark-len));
+      --sheet-w: calc(var(--trim-w) + var(--paper-margin) * 2); /* 104.9 mm */
+      --sheet-h: calc(var(--trim-h) + var(--paper-margin) * 2); /* 66.8 mm */
+      --card-w: calc(var(--trim-w) + var(--bleed) * 2);         /* 94.9 mm */
+      --card-h: calc(var(--trim-h) + var(--bleed) * 2);         /* 56.8 mm */
+    }
+
+    /* Pantalla: vista previa */
+    body {
+      font-family: var(--sans);
+      background: #0d1220;
+      color: var(--text);
+      padding: 2rem 1.25rem 4rem;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .toolbar {
+      width: min(100% - 0.5rem, 1100px);
+      margin: 0 auto 2.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .toolbar h1 {
+      font-size: 1.4rem;
+      letter-spacing: -0.01em;
+    }
+
+    .toolbar p {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 0.3rem;
+      max-width: 68ch;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .print-btn {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #031019;
+      background: linear-gradient(90deg, var(--cyan), #60a5fa);
+      border: 0;
+      border-radius: 6px;
+      padding: 0.65rem 1.1rem;
+      cursor: pointer;
+      box-shadow: 0 0 18px rgba(34, 211, 238, 0.3);
+      transition: box-shadow 0.2s, transform 0.15s;
+    }
+
+    .print-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 26px rgba(34, 211, 238, 0.55);
+    }
+
+    main {
+      display: grid;
+      gap: 3.5rem;
+    }
+
+    .diseno {
+      width: min(100% - 0.5rem, 1100px);
+      margin: 0 auto;
+    }
+
+    .diseno h2 {
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 0.3rem;
+    }
+
+    .diseno .note {
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+
+    .card-wrap {
+      display: grid;
+      gap: 0.5rem;
+    }
+
+    .label {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+    }
+
+    /* Hoja de impresión: corte + sangrado + margen para las marcas */
+    .sheet {
+      position: relative;
+      width: var(--sheet-w);
+      height: var(--sheet-h);
+      background: #ffffff;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Tarjeta base: tamaño de corte + 3 mm de sangrado por lado */
+    .card {
+      position: absolute;
+      left: calc(var(--paper-margin) - var(--bleed));
+      top: calc(var(--paper-margin) - var(--bleed));
+      width: var(--card-w);
+      height: var(--card-h);
+      overflow: hidden;
+      font-family: var(--sans);
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* Marcas de corte en las esquinas del tamaño final */
+    .marks {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      fill: none;
+      stroke: #000000;
+      stroke-width: 0.25;
+      pointer-events: none;
+    }
+
+    .card ul { list-style: none; }
+    .card svg:not(.marks) { display: block; }
+
+    /* Piezas comunes de los dos diseños */
+    .d1-front, .d2-front, .d1-back, .d2-back { display: flex; flex-direction: column; }
+    .d1-front-top, .d2-top { position: relative; display: flex; justify-content: space-between; align-items: flex-start; }
+    .d1-front-body, .d2-bottom { position: relative; margin-top: auto; }
+    .d1-back-body, .d2-back-body { position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 3mm; margin-top: auto; }
+    .d1-back-body .contacts, .d2-back-body .contacts { flex: 1; min-width: 0; }
+    .d1-front h3, .d2-front h3 { font-size: 17pt; line-height: 1.05; letter-spacing: -0.015em; }
+    .d1-back-head p, .d2-back .who { font-family: var(--mono); text-transform: uppercase; }
+    .tagline { position: relative; font-family: var(--mono); font-size: 5.4pt; letter-spacing: 0.16em; text-transform: uppercase; }
+    .foot { position: relative; margin-top: 2.6mm; padding-top: 2mm; font-family: var(--mono); font-size: 4.9pt; letter-spacing: 0.07em; }
+    .foot b { font-weight: 600; }
+
+    /* Piezas comunes: contactos, etiquetas de tecnologías y QR */
+    .contacts {
+      position: relative;
+      display: grid;
+      gap: 2.2mm;
+    }
+
+    .contacts li {
+      display: flex;
+      align-items: center;
+      gap: 2mm;
+      font-size: 7pt;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+
+    .ico {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 5mm;
+      height: 5mm;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .card-dark .ico {
+      border: 0.3mm solid rgba(56, 189, 248, 0.5);
+      background: rgba(34, 211, 238, 0.1);
+      color: var(--cyan);
+    }
+
+    .card-light .ico {
+      border: 0.3mm solid rgba(8, 145, 178, 0.35);
+      background: rgba(34, 211, 238, 0.14);
+      color: var(--cyan-dark);
+    }
+
+    .ico svg {
+      width: 2.4mm;
+      height: 2.4mm;
+    }
+
+    .stack {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.3mm;
+      margin-top: 2.4mm;
+    }
+
+    .stack li {
+      font-family: var(--mono);
+      font-size: 4.8pt;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.7mm 1.4mm;
+      border-radius: 0.8mm;
+    }
+
+    .card-dark .stack li {
+      color: var(--cyan);
+      border: 0.25mm solid rgba(56, 189, 248, 0.45);
+      background: rgba(34, 211, 238, 0.08);
+    }
+
+    .card-light .stack li {
+      color: var(--cyan-dark);
+      border: 0.25mm solid rgba(8, 145, 178, 0.3);
+      background: rgba(34, 211, 238, 0.08);
+    }
+
+    .qr {
+      display: grid;
+      justify-items: center;
+      gap: 1.2mm;
+      flex-shrink: 0;
+    }
+
+    .qr-chip {
+      background: #ffffff;
+      padding: 2mm;
+      border-radius: 1.5mm;
+    }
+
+    .qr-chip img {
+      display: block;
+      width: 13.5mm;
+      height: 13.5mm;
+      image-rendering: pixelated;
+    }
+
+    .qr-txt {
+      font-family: var(--mono);
+      font-size: 4.8pt;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .card-dark .qr-txt { color: var(--muted); }
+    .card-light .qr-txt { color: #5b6b84; }
+    .card-light .qr-chip { border: 0.3mm solid rgba(8, 145, 178, 0.3); }
+
+    /* ---------- Diseño 1: oscuro tech ---------- */
+    .card-dark {
+      background: #04060d;
+      color: var(--text);
+    }
+
+    /* Solo halos de color, sin cuadrícula */
+    .card-dark::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(42mm 32mm at 8% 6%, rgba(34, 211, 238, 0.24), transparent 70%),
+        radial-gradient(40mm 30mm at 94% 100%, rgba(167, 139, 250, 0.24), transparent 70%),
+        radial-gradient(30mm 24mm at 70% 10%, rgba(96, 165, 250, 0.12), transparent 70%);
+    }
+
+    .d1-front { padding: 7.5mm 9mm 8mm; }
+    .d1-front-top { gap: 4mm; }
+
+    .d1-front .brand-mark {
+      position: relative;
+      height: 11mm;
+      width: auto;
+      filter: drop-shadow(0 0 3mm rgba(34, 211, 238, 0.35));
+    }
+
+    /* Ventana de terminal decorativa: puntos, </ > y líneas de código */
+    .term {
+      display: grid;
+      gap: 1.6mm;
+      justify-items: end;
+    }
+
+    .term-bar {
+      display: flex;
+      gap: 0.8mm;
+    }
+
+    .term-bar i {
+      width: 1.3mm;
+      height: 1.3mm;
+      border-radius: 50%;
+    }
+
+    .term-bar i:nth-child(1) { background: #f87171; }
+    .term-bar i:nth-child(2) { background: #fbbf24; }
+    .term-bar i:nth-child(3) { background: #34d399; }
+
+    .term b {
+      font-family: var(--mono);
+      font-size: 8pt;
+      font-weight: 700;
+      color: var(--cyan);
+      letter-spacing: -0.02em;
+    }
+
+    .term-lines {
+      display: grid;
+      gap: 0.9mm;
+      justify-items: end;
+    }
+
+    .term-lines i {
+      height: 0.7mm;
+      border-radius: 0.4mm;
+      background: linear-gradient(90deg, rgba(34, 211, 238, 0.6), rgba(167, 139, 250, 0.4));
+    }
+
+    .term-lines i:nth-child(1) { width: 10mm; }
+    .term-lines i:nth-child(2) { width: 6.5mm; }
+    .term-lines i:nth-child(3) { width: 8mm; }
+
+    .d1-front h3 { color: #ffffff; }
+
+    .d1-front .role {
+      font-family: var(--mono);
+      font-size: 6.6pt;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-top: 1.4mm;
+    }
+
+    .d1-front .tagline {
+      margin-top: 3mm;
+      padding-top: 2.2mm;
+      border-top: 0.35mm solid rgba(56, 189, 248, 0.28);
+      color: var(--muted);
+    }
+
+    .d1-back { padding: 8mm 9mm; }
+
+    .d1-back-head {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 2.5mm;
+      padding-bottom: 2.6mm;
+      border-bottom: 0.35mm solid rgba(56, 189, 248, 0.28);
+    }
+
+    .d1-back-head img {
+      height: 7mm;
+      width: auto;
+      filter: drop-shadow(0 0 2mm rgba(34, 211, 238, 0.3));
+    }
+
+    .d1-back-head p {
+      font-size: 5.8pt;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+    }
+
+    .d1-back-head p b {
+      display: block;
+      color: var(--text);
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      font-size: 6.4pt;
+      margin-bottom: 0.4mm;
+    }
+
+    .d1-back .foot {
+      border-top: 0.35mm solid rgba(56, 189, 248, 0.28);
+      color: var(--muted);
+    }
+
+    .d1-back .foot b { color: var(--cyan); }
+
+    /* ---------- Diseño 2: claro minimal ---------- */
+    .card-light {
+      background: #f7fbff;
+      color: var(--ink);
+    }
+
+    .card-light::before {
+      content: "";
+      position: absolute;
+      left: var(--bleed);
+      top: 0;
+      bottom: 0;
+      width: 1.8mm;
+      background: linear-gradient(180deg, var(--cyan), var(--violet));
+    }
+
+    .d2-front { padding: 8mm 9mm 8mm 11mm; }
+
+    /* Marca de código decorativa */
+    .d2-front::after {
+      content: "</>";
+      position: absolute;
+      right: 7mm;
+      bottom: 11mm;
+      font-family: var(--mono);
+      font-size: 22pt;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      color: rgba(8, 145, 178, 0.12);
+    }
+
+    .d2-top { gap: 3mm; }
+
+    .d2-top .role {
+      font-family: var(--mono);
+      font-size: 6.4pt;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--cyan-dark);
+      margin-top: 1mm;
+      max-width: 40mm;
+      line-height: 1.5;
+    }
+
+    .d2-top .role::before {
+      content: "";
+      display: inline-block;
+      width: 1.7mm;
+      height: 1.7mm;
+      background: var(--cyan);
+      margin-right: 1.6mm;
+      vertical-align: middle;
+    }
+
+    .d2-logo {
+      background: var(--ink);
+      border-radius: 2mm;
+      padding: 1.8mm 2.4mm;
+      flex-shrink: 0;
+    }
+
+    .d2-logo img {
+      height: 7mm;
+      width: auto;
+      display: block;
+    }
+
+    .d2-front h3 { color: var(--ink); }
+
+    .d2-front .tagline {
+      margin-top: 2.6mm;
+      color: #5b6b84;
+    }
+
+    .d2-back { padding: 8mm 9mm 8mm 11mm; }
+
+    .d2-back .who {
+      position: relative;
+      font-size: 6pt;
+      letter-spacing: 0.14em;
+      color: var(--cyan-dark);
+      padding-bottom: 2.6mm;
+      border-bottom: 0.3mm solid rgba(8, 145, 178, 0.28);
+    }
+
+    .d2-back .who b {
+      display: block;
+      font-family: var(--sans);
+      font-size: 8.6pt;
+      letter-spacing: -0.005em;
+      text-transform: none;
+      color: var(--ink);
+      font-weight: 700;
+      margin-bottom: 0.6mm;
+    }
+
+    .d2-back .foot {
+      border-top: 0.3mm solid rgba(8, 145, 178, 0.28);
+      color: #5b6b84;
+    }
+
+    .d2-back .foot b { color: var(--cyan-dark); }
+
+    /* ---------- Impresión ---------- */
+    @page {
+      size: 104.9mm 66.8mm;
+      margin: 0;
+    }
+
+    @media print {
+      html, body {
+        background: #fff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      .no-print { display: none !important; }
+
+      main { display: block; }
+
+      .diseno { width: auto; margin: 0; }
+      .cards { display: block; }
+      .card-wrap { display: block; }
+
+      .sheet {
+        box-shadow: none;
+        break-after: page;
+        page-break-after: always;
+      }
+
+      .card-wrap:last-child .sheet {
+        break-after: auto;
+        page-break-after: auto;
+      }
+
+      /* Impresión de un solo diseño */
+      body.solo-1 #diseno-2,
+      body.solo-2 #diseno-1 { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Iconos y marcas de corte compartidos por los dos diseños -->
+  <svg width="0" height="0" aria-hidden="true" style="position: absolute">
+    <symbol id="ico-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+      <path d="m2 7 10 6 10-6"></path>
+    </symbol>
+    <symbol id="ico-wa" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.885-9.885 9.885m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"></path>
+    </symbol>
+    <symbol id="crop-marks" viewBox="0 0 104.9 66.8">
+      <path d="M8 0v4M96.9 0v4M8 62.8v4M96.9 62.8v4M0 8h4M0 58.8h4M100.9 8h4M100.9 58.8h4"></path>
+    </symbol>
+  </svg>
+
+  <header class="toolbar no-print">
+    <div>
+      <h1>Tarjetas de presentación</h1>
+      <p>
+        Tamaño final: 3.5 × 2 in (88.9 × 50.8 mm) con 3 mm de sangrado por lado y
+        marcas de corte. Cada página mide 104.9 × 66.8 mm. Imprime al 100 % de
+        escala, sin márgenes, en papel cartulina, y activa la doble cara con la
+        opción «voltear en el borde corto». También puedes usar «Guardar como PDF».
+        El reverso incluye un QR que abre franciscoleocadio.vercel.app.
+      </p>
+    </div>
+    <div class="toolbar-actions">
+      <button class="print-btn" type="button" data-print="1">Imprimir diseño 1</button>
+      <button class="print-btn" type="button" data-print="2">Imprimir diseño 2</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- DISEÑO 1 -->
+    <section class="diseno" id="diseno-1">
+      <h2 class="no-print">Diseño 1 // oscuro tech</h2>
+      <p class="note no-print">Frente con el logo, una ventana de terminal y las tecnologías. Reverso con contactos y un QR al portafolio. El fondo llega al sangrado y las marcas quedan fuera.</p>
+      <div class="cards">
+        <div class="card-wrap">
+          <div class="sheet">
+            <div class="card card-dark d1-front">
+              <div class="d1-front-top">
+                <img class="brand-mark" src="assets/logo-mark.png" alt="Logo de Francisco Leocadio">
+                <div class="term" aria-hidden="true">
+                  <span class="term-bar"><i></i><i></i><i></i></span>
+                  <b>&lt;/&gt;</b>
+                  <span class="term-lines"><i></i><i></i><i></i></span>
+                </div>
+              </div>
+              <div class="d1-front-body">
+                <h3>Francisco Leocadio</h3>
+                <p class="role">Ingeniero en Sistemas</p>
+                <ul class="stack" aria-hidden="true">
+                  <li>HTML</li><li>CSS</li><li>JS</li><li>PHP</li><li>MySQL</li>
+                </ul>
+              </div>
+              <p class="tagline">Ideas · Sistemas · Resultados</p>
+            </div>
+            <svg class="marks" viewBox="0 0 104.9 66.8" aria-hidden="true"><use href="#crop-marks"></use></svg>
+          </div>
+          <p class="label no-print">Frente</p>
+        </div>
+
+        <div class="card-wrap">
+          <div class="sheet">
+            <div class="card card-dark d1-back">
+              <div class="d1-back-head">
+                <img src="assets/logo-mark.png" alt="">
+                <p><b>Francisco Leocadio</b>Desarrollador full-stack</p>
+              </div>
+              <div class="d1-back-body">
+                <ul class="contacts">
+                  <li>
+                    <span class="ico" aria-hidden="true"><svg><use href="#ico-mail"></use></svg></span>
+                    francisco.leocadio@outlook.es
+                  </li>
+                  <li>
+                    <span class="ico" aria-hidden="true"><svg><use href="#ico-wa"></use></svg></span>
+                    WhatsApp +1 (829) 386-1067
+                  </li>
+                </ul>
+                <div class="qr">
+                  <div class="qr-chip">
+                    <img src="assets/qr-portafolio.png" alt="Código QR del portafolio en línea">
+                  </div>
+                  <span class="qr-txt">Portafolio</span>
+                </div>
+              </div>
+              <p class="foot"><b>~$</b> stack: HTML · CSS · JS · PHP · MySQL</p>
+            </div>
+            <svg class="marks" viewBox="0 0 104.9 66.8" aria-hidden="true"><use href="#crop-marks"></use></svg>
+          </div>
+          <p class="label no-print">Reverso</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- DISEÑO 2 -->
+    <section class="diseno" id="diseno-2">
+      <h2 class="no-print">Diseño 2 // claro minimal</h2>
+      <p class="note no-print">Mismo contenido, fondo claro con franja de color, marca de código y QR al portafolio en el reverso.</p>
+      <div class="cards">
+        <div class="card-wrap">
+          <div class="sheet">
+            <div class="card card-light d2-front">
+              <div class="d2-top">
+                <p class="role">Ingeniero en Sistemas</p>
+                <div class="d2-logo">
+                  <img src="assets/logo-mark.png" alt="Logo de Francisco Leocadio">
+                </div>
+              </div>
+              <div class="d2-bottom">
+                <h3>Francisco Leocadio</h3>
+                <ul class="stack" aria-hidden="true">
+                  <li>HTML</li><li>CSS</li><li>JS</li><li>PHP</li><li>MySQL</li>
+                </ul>
+                <p class="tagline">Ideas · Sistemas · Resultados</p>
+              </div>
+            </div>
+            <svg class="marks" viewBox="0 0 104.9 66.8" aria-hidden="true"><use href="#crop-marks"></use></svg>
+          </div>
+          <p class="label no-print">Frente</p>
+        </div>
+
+        <div class="card-wrap">
+          <div class="sheet">
+            <div class="card card-light d2-back">
+              <p class="who"><b>Francisco Leocadio</b>Desarrollador full-stack</p>
+              <div class="d2-back-body">
+                <ul class="contacts">
+                  <li>
+                    <span class="ico" aria-hidden="true"><svg><use href="#ico-mail"></use></svg></span>
+                    francisco.leocadio@outlook.es
+                  </li>
+                  <li>
+                    <span class="ico" aria-hidden="true"><svg><use href="#ico-wa"></use></svg></span>
+                    WhatsApp +1 (829) 386-1067
+                  </li>
+                </ul>
+                <div class="qr">
+                  <div class="qr-chip">
+                    <img src="assets/qr-portafolio.png" alt="Código QR del portafolio en línea">
+                  </div>
+                  <span class="qr-txt">Portafolio</span>
+                </div>
+              </div>
+              <p class="foot"><b>&lt;/&gt;</b> franciscoleocadio.vercel.app</p>
+            </div>
+            <svg class="marks" viewBox="0 0 104.9 66.8" aria-hidden="true"><use href="#crop-marks"></use></svg>
+          </div>
+          <p class="label no-print">Reverso</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Imprime solo el diseño elegido. Frente y reverso salen en páginas seguidas.
+    document.querySelectorAll(".print-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.body.classList.add("solo-" + btn.dataset.print);
+        window.print();
+      });
+    });
+
+    window.addEventListener("afterprint", () => {
+      document.body.classList.remove("solo-1", "solo-2");
+    });
+  </script>
+</body>
+</html>

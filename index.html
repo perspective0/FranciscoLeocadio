@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Francisco Leocadio | Portafolio de Ingeniería en Sistemas</title>
+  <meta name="description" content="Portafolio de proyectos de ingeniería en sistemas: desarrollo web, software, bases de datos y redes.">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="red" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Navegación principal">
+      <a class="brand" href="#inicio" aria-label="Francisco Leocadio - Inicio">
+        <img src="assets/logo-mark.png" alt="Logo de Francisco Leocadio">
+      </a>
+      <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="#sobre-mi"><i>01.</i> Sobre mí</a></li>
+        <li><a href="#proyectos"><i>02.</i> Proyectos</a></li>
+        <li><a href="#habilidades"><i>03.</i> Habilidades</a></li>
+        <li><a href="#contacto"><i>04.</i> Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero container">
+      <div class="hero-text">
+        <p class="badge"><span class="pulse"></span> Ingeniero en Sistemas</p>
+        <h1>Construyo <span class="glow">soluciones</span><br>de software.</h1>
+        <p class="lead">
+          Hola, soy <strong>Francisco Leocadio</strong>. Aquí reúno los proyectos que he
+          construido en desarrollo web, aplicaciones, bases de datos y redes.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#proyectos">Ver proyectos</a>
+          <a class="btn btn-ghost" href="#contacto">Contacto</a>
+        </div>
+      </div>
+      <div class="hero-card" aria-hidden="true">
+        <div class="terminal">
+          <div class="terminal-bar">
+            <span></span><span></span><span></span>
+            <em>francisco@portafolio: ~</em>
+          </div>
+          <pre><code><span class="c">$</span> <span class="k">whoami</span>
+ingeniero_sistemas
+
+<span class="c">$</span> <span class="k">stack</span> --actual
+<span class="s">JavaScript</span> · <span class="s">Python</span> · <span class="s">SQL</span> · <span class="s">Linux</span>
+
+<span class="c">$</span> <span class="k">status</span>
+disponible_para_proyectos: <span class="s">true</span><span class="cursor">▊</span></code></pre>
+        </div>
+      </div>
+    </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>HTML</span><span>CSS</span><span>JavaScript</span><span>TypeScript</span><span>React</span><span>Node.js</span><span>Python</span><span>Java</span><span>SQL</span><span>PostgreSQL</span><span>MongoDB</span><span>Linux</span><span>Docker</span><span>Git</span><span>Redes TCP/IP</span>
+      <span>HTML</span><span>CSS</span><span>JavaScript</span><span>TypeScript</span><span>React</span><span>Node.js</span><span>Python</span><span>Java</span><span>SQL</span><span>PostgreSQL</span><span>MongoDB</span><span>Linux</span><span>Docker</span><span>Git</span><span>Redes TCP/IP</span>
+    </div>
+  </div>
+
+    <section id="sobre-mi" class="section container reveal">
+      <p class="section-tag">01. // perfil</p>
+      <h2 class="section-title">Sobre mí</h2>
+      <div class="panel about-panel">
+        <div class="about-text">
+          <p class="section-text">
+            Soy ingeniero en sistemas con interés en crear software útil, seguro y
+            bien documentado. Disfruto analizar problemas, diseñar la arquitectura
+            y llevar cada proyecto hasta una versión funcional y mantenible.
+          </p>
+          <p class="section-text">
+            Soy <strong>Ingeniero en Sistemas graduado</strong> y me enfoco en el
+            <strong>desarrollo full-stack</strong>: construyo la interfaz, la lógica
+            del servidor, la base de datos y el despliegue de cada solución.
+          </p>
+          <p class="section-text">
+            Trabajo como <strong>desarrollador freelance</strong>. He diseñado y
+            construido sistemas reales de comercio, salud, farmacia, finanzas y
+            facturación electrónica, desde el análisis inicial hasta la puesta en marcha.
+          </p>
+          <div class="about-focus">
+            <p class="about-focus-title">// especialidades</p>
+            <div class="tags">
+              <span class="tag">Desarrollo full-stack</span>
+              <span class="tag">Aplicaciones web y PWA</span>
+              <span class="tag">Facturación electrónica (DGII)</span>
+              <span class="tag">Bases de datos relacionales</span>
+              <span class="tag">APIs REST</span>
+              <span class="tag">Docker</span>
+            </div>
+          </div>
+        </div>
+        <div class="about-aside">
+          <div class="about-logo">
+            <img src="assets/logo.png" alt="Logo de Francisco Leocadio, Ingeniero en Sistemas">
+          </div>
+          <ul class="hud-list">
+            <li><span>nombre</span>Francisco Leocadio</li>
+            <li><span>rol</span>Ingeniero en Sistemas</li>
+            <li><span>enfoque</span>Desarrollo full-stack</li>
+            <li><span>experiencia</span>Freelance / independiente</li>
+            <li><span>idiomas</span>Español (nativo) · Inglés (avanzado)</li>
+            <li><span>estado</span><b>Disponible</b></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="proyectos" class="section container reveal">
+      <p class="section-tag">02. // proyectos</p>
+      <div class="section-head">
+        <h2 class="section-title">Proyectos</h2>
+        <div class="filters" id="filtros" role="group" aria-label="Filtrar proyectos"></div>
+      </div>
+      <div class="project-grid" id="proyectos-grid"></div>
+    </section>
+
+    <section id="habilidades" class="section container reveal">
+      <p class="section-tag">03. // stack</p>
+      <h2 class="section-title">Habilidades</h2>
+      <div class="skills-grid">
+        <article class="panel skill-card">
+          <span class="skill-num">01</span>
+          <h3>Lenguajes</h3>
+          <ul>
+            <li>JavaScript / TypeScript</li>
+            <li>Python</li>
+            <li>Java / C#</li>
+            <li>SQL</li>
+          </ul>
+        </article>
+        <article class="panel skill-card">
+          <span class="skill-num">02</span>
+          <h3>Desarrollo</h3>
+          <ul>
+            <li>HTML, CSS y React</li>
+            <li>Node.js / Express</li>
+            <li>APIs REST</li>
+            <li>Git y GitHub</li>
+          </ul>
+        </article>
+        <article class="panel skill-card">
+          <span class="skill-num">03</span>
+          <h3>Datos</h3>
+          <ul>
+            <li>MySQL / PostgreSQL</li>
+            <li>MongoDB</li>
+            <li>Modelado de bases de datos</li>
+          </ul>
+        </article>
+        <article class="panel skill-card">
+          <span class="skill-num">04</span>
+          <h3>Sistemas y redes</h3>
+          <ul>
+            <li>Linux y Windows Server</li>
+            <li>Redes TCP/IP</li>
+            <li>Docker</li>
+            <li>Fundamentos de ciberseguridad</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="contacto" class="section container reveal">
+      <p class="section-tag">04. // contacto</p>
+      <div class="panel contact-box">
+        <h2 class="section-title">¿Hablamos?</h2>
+        <p class="section-text">¿Tienes una idea o una oportunidad? Escríbeme.</p>
+        <div class="contact-links">
+          <a class="btn btn-primary btn-icon" href="mailto:francisco.leocadio@outlook.es" aria-label="Enviar correo" title="Correo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+              <path d="m2 7 10 6 10-6"></path>
+            </svg>
+          </a>
+          <a class="btn btn-ghost btn-icon" href="https://wa.me/18293861067" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp" title="WhatsApp">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.885-9.885 9.885m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"></path>
+            </svg>
+          </a>
+        </div>
+        <p class="contact-prompt">~$ iniciar_conversacion --correo</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="anio"></span> Ing. Francisco Leocadio</p>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Imagen ampliada">
+    <button class="lightbox-close" type="button" aria-label="Cerrar">✕</button>
+    <figure>
+      <img id="lightbox-img" alt="">
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
