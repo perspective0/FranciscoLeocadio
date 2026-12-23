@@ -277,7 +277,7 @@ function renderTestimonios() {
   testimoniosGrid.innerHTML = testimonios
     .map(
       (t) => `
-      <figure class="glass testimonial">
+      <figure class="panel testimonial">
         <blockquote>“${t.texto}”</blockquote>
         ${t.resultado ? `<p class="testimonial-resultado"><b>Resultado:</b> ${t.resultado}</p>` : ""}
         <figcaption><b>${t.nombre}</b>${t.negocio ? `<span>${t.negocio}</span>` : ""}</figcaption>
