@@ -5,7 +5,7 @@ const proyectos = [
   {
     titulo: "DistriNac — Gestión de distribución",
     categoria: "Web",
-    anio: "2026",
+    anio: "2025",
     descripcion:
       "Plataforma de distribución con catálogo público, carrito y pedidos de clientes. Incluye inventario, logística, flota, finanzas, usuarios con permisos y auditoría de cambios.",
     imagen: "assets/proyectos/distrinac.png",
@@ -25,7 +25,7 @@ const proyectos = [
   {
     titulo: "SaludClick — Citas médicas",
     categoria: "Web",
-    anio: "2026",
+    anio: "2024",
     descripcion:
       "Plataforma de citas médicas para pacientes, médicos y secretarias. Permite buscar médicos por especialidad y centro de salud, agendar citas, llevar el historial clínico y emitir recetas digitales, con notificaciones y portal del paciente.",
     imagen: "assets/proyectos/saludclick.png",
@@ -35,7 +35,7 @@ const proyectos = [
   {
     titulo: "Edda — Gestión farmacéutica",
     categoria: "PWA",
-    anio: "2026",
+    anio: "2023",
     descripcion:
       "Sistema de gestión farmacéutica. Controla inventario, stock bajo, vencimientos y productos vencidos, ventas, créditos, caja, compras, clientes, cotizaciones, facturación NCF y electrónica, reportes, contabilidad y usuarios con permisos.",
     imagen: "assets/proyectos/edda.png",
@@ -45,7 +45,7 @@ const proyectos = [
   {
     titulo: "Leocadio e-CF — Facturación electrónica",
     categoria: "Web",
-    anio: "2026",
+    anio: "2025",
     descripcion:
       "Sistema de facturación electrónica para República Dominicana. Gestiona comprobantes E31 y E32, borradores con cálculo de ITBIS, clientes, secuencias, certificados digitales y el seguimiento de envíos a la DGII.",
     imagen: "assets/proyectos/leocadio-ecf.png",
@@ -55,7 +55,7 @@ const proyectos = [
   {
     titulo: "InversorRD — Gestión comercial y facturación",
     categoria: "PWA",
-    anio: "2026",
+    anio: "2024",
     descripcion:
       "Sistema de gestión comercial y facturación electrónica. Maneja clientes, suplidores, facturas, cobros, cotizaciones, caja, inventario, servicios e instalaciones, gastos, contabilidad, reportes 606 y 607, auditoría y usuarios con permisos. Emite comprobantes electrónicos E31 y E32 para la DGII.",
     imagen: "assets/proyectos/inversor-rd.png",
