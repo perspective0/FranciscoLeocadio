@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tarjeta digital | Francisco Leocadio</title>
+  <meta name="description" content="Tarjeta digital de Francisco Leocadio, Ingeniero en Sistemas y desarrollador full-stack, para compartir por WhatsApp y redes sociales.">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <script>
+    // Modo exportación: solo la tarjeta a tamaño real (para generar el PNG).
+    if (new URLSearchParams(location.search).has("export")) {
+      document.documentElement.classList.add("export");
+    }
+  </script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #04060d;
+      --text: #e8f1ff;
+      --muted: #8ea4c4;
+      --cyan: #22d3ee;
+      --violet: #a78bfa;
+      --cyan-dark: #0891b2;
+      --ink: #07101f;
+      --mono: ui-monospace, "Cascadia Code", "Fira Code", Consolas, monospace;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    /* Pantalla: vista previa y botones */
+    body {
+      font-family: var(--sans);
+      background: #0d1220;
+      color: var(--text);
+      padding: 2rem 1rem 4rem;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .toolbar {
+      width: min(100%, 760px);
+      margin: 0 auto 1.6rem;
+      display: grid;
+      gap: 1rem;
+    }
+
+    .toolbar h1 { font-size: 1.4rem; letter-spacing: -0.01em; }
+
+    .toolbar p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.45;
+      margin-top: 0.3rem;
+      max-width: 64ch;
+    }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #031019;
+      background: linear-gradient(90deg, var(--cyan), #60a5fa);
+      border: 0;
+      border-radius: 6px;
+      padding: 0.7rem 1.1rem;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 0 18px rgba(34, 211, 238, 0.3);
+      transition: box-shadow 0.2s, transform 0.15s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 26px rgba(34, 211, 238, 0.55);
+    }
+
+    .btn-ghost {
+      color: var(--text);
+      background: rgba(34, 211, 238, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      box-shadow: none;
+    }
+
+    .btn-ghost:hover { box-shadow: 0 0 20px rgba(34, 211, 238, 0.3); }
+
+    .fit { display: grid; justify-items: center; width: 100%; }
+
+    /* Tarjeta: 1080 x 1920 px (estado / historia de WhatsApp) */
+    .card {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      padding: 92px 88px 84px;
+      background: var(--bg);
+      color: var(--text);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Solo halos de color, sin cuadrícula */
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(760px 620px at 6% 2%, rgba(34, 211, 238, 0.26), transparent 70%),
+        radial-gradient(700px 560px at 98% 104%, rgba(167, 139, 250, 0.26), transparent 70%),
+        radial-gradient(560px 420px at 74% 22%, rgba(96, 165, 250, 0.12), transparent 70%);
+    }
+
+    .card > * { position: relative; }
+    .card ul { list-style: none; }
+    .card svg { display: block; }
+
+    /* Cabecera: logo y ventana de terminal */
+    .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 40px; }
+
+    .brand {
+      height: 150px;
+      width: auto;
+      filter: drop-shadow(0 0 22px rgba(34, 211, 238, 0.35));
+    }
+
+    .term { display: grid; gap: 16px; justify-items: end; }
+    .term-bar { display: flex; gap: 10px; }
+    .term-bar i { width: 18px; height: 18px; border-radius: 50%; }
+    .term-bar i:nth-child(1) { background: #f87171; }
+    .term-bar i:nth-child(2) { background: #fbbf24; }
+    .term-bar i:nth-child(3) { background: #34d399; }
+
+    .term b {
+      font-family: var(--mono);
+      font-size: 78px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: var(--cyan);
+    }
+
+    .term-lines { display: grid; gap: 10px; justify-items: end; }
+
+    .term-lines i {
+      height: 9px;
+      border-radius: 5px;
+      background: linear-gradient(90deg, rgba(34, 211, 238, 0.6), rgba(167, 139, 250, 0.4));
+    }
+
+    .term-lines i:nth-child(1) { width: 140px; }
+    .term-lines i:nth-child(2) { width: 90px; }
+    .term-lines i:nth-child(3) { width: 112px; }
+
+    /* Nombre, rol y tecnologías */
+    .me { margin-top: 96px; }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-family: var(--mono);
+      font-size: 30px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--cyan);
+    }
+
+    .dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 0 8px rgba(34, 211, 238, 0.15), 0 0 18px rgba(34, 211, 238, 0.9);
+    }
+
+    .me h1 {
+      margin-top: 26px;
+      font-size: 144px;
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .tagline {
+      margin-top: 30px;
+      font-family: var(--mono);
+      font-size: 26px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .stack { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
+
+    .stack li {
+      font-family: var(--mono);
+      font-size: 24px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      background: rgba(34, 211, 238, 0.08);
+      padding: 10px 18px;
+      border-radius: 10px;
+    }
+
+    /* Contacto */
+    .contact { margin-top: 56px; display: grid; gap: 18px; }
+
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      padding: 18px 24px;
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      background: rgba(8, 17, 32, 0.6);
+      border-radius: 20px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .ico {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 2px solid rgba(56, 189, 248, 0.5);
+      background: rgba(34, 211, 238, 0.1);
+      color: var(--cyan);
+    }
+
+    .ico svg { width: 38px; height: 38px; }
+
+    .row small {
+      display: block;
+      font-family: var(--mono);
+      font-size: 19px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .row .val {
+      display: block;
+      font-size: 34px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+
+    /* Panel claro con el QR */
+    .qr-panel {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      background: #f7fbff;
+      color: var(--ink);
+      border-radius: 32px;
+      padding: 34px 40px;
+    }
+
+    .qr-chip {
+      flex-shrink: 0;
+      background: #ffffff;
+      border: 2px solid rgba(8, 145, 178, 0.25);
+      border-radius: 20px;
+      padding: 18px;
+    }
+
+    .qr-chip img {
+      display: block;
+      width: 320px;
+      height: 320px;
+      image-rendering: pixelated;
+    }
+
+    .qr-txt { min-width: 0; }
+
+    .qr-kicker {
+      display: block;
+      font-family: var(--mono);
+      font-size: 21px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cyan-dark);
+    }
+
+    .qr-panel strong {
+      display: block;
+      margin-top: 12px;
+      font-size: 40px;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+    }
+
+    .qr-url {
+      display: block;
+      margin-top: 18px;
+      font-family: var(--mono);
+      font-size: 23px;
+      letter-spacing: 0.03em;
+      color: #5b6b84;
+    }
+
+    .foot {
+      margin-top: 30px;
+      padding-top: 24px;
+      border-top: 2px solid rgba(56, 189, 248, 0.28);
+      font-family: var(--mono);
+      font-size: 22px;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .foot b { color: var(--cyan); font-weight: 600; }
+
+    /* Modo exportación: la tarjeta a tamaño real, sin interfaz */
+    html.export body { padding: 0; background: var(--bg); }
+    html.export .toolbar { display: none; }
+    html.export .fit { display: block; }
+    html.export .card { transform: none !important; margin: 0 !important; box-shadow: none; }
+  </style>
+</head>
+<body>
+  <!-- Iconos compartidos -->
+  <svg width="0" height="0" aria-hidden="true" style="position: absolute">
+    <symbol id="ico-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+      <path d="m2 7 10 6 10-6"></path>
+    </symbol>
+    <symbol id="ico-wa" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.885-9.885 9.885m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"></path>
+    </symbol>
+    <symbol id="ico-web" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10"></circle>
+      <path d="M2 12h20"></path>
+      <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+    </symbol>
+  </svg>
+
+  <header class="toolbar">
+    <div>
+      <h1>Tarjeta digital</h1>
+      <p>
+        Tamaño 1080 × 1920 px, ideal para estado o historia de WhatsApp y redes
+        sociales. Descarga el PNG y envíalo como imagen, o usa el botón de
+        WhatsApp para compartirlo directamente.
+      </p>
+    </div>
+    <div class="actions">
+      <a class="btn" href="assets/tarjeta-digital.png" download="tarjeta-francisco-leocadio.png">Descargar PNG</a>
+      <button class="btn btn-ghost" type="button" id="compartir">Compartir por WhatsApp</button>
+    </div>
+  </header>
+
+  <div class="fit">
+    <article class="card" id="tarjeta" aria-label="Tarjeta digital de Francisco Leocadio">
+      <header class="top">
+        <img class="brand" src="assets/logo-mark.png" alt="Logo de Francisco Leocadio">
+        <div class="term" aria-hidden="true">
+          <span class="term-bar"><i></i><i></i><i></i></span>
+          <b>&lt;/&gt;</b>
+          <span class="term-lines"><i></i><i></i><i></i></span>
+        </div>
+      </header>
+
+      <section class="me">
+        <p class="eyebrow"><span class="dot"></span>Ingeniero en Sistemas</p>
+        <h1>Francisco<br>Leocadio</h1>
+        <p class="tagline">Ideas · Sistemas · Resultados</p>
+        <ul class="stack" aria-label="Tecnologías">
+          <li>HTML</li><li>CSS</li><li>JS</li><li>PHP</li><li>MySQL</li>
+        </ul>
+      </section>
+
+      <section class="contact" aria-label="Contacto">
+        <a class="row" href="mailto:francisco.leocadio@outlook.es">
+          <span class="ico" aria-hidden="true"><svg><use href="#ico-mail"></use></svg></span>
+          <span><small>Correo</small><span class="val">francisco.leocadio@outlook.es</span></span>
+        </a>
+        <a class="row" href="https://wa.me/18293861067" target="_blank" rel="noopener">
+          <span class="ico" aria-hidden="true"><svg><use href="#ico-wa"></use></svg></span>
+          <span><small>WhatsApp</small><span class="val">+1 (829) 386-1067</span></span>
+        </a>
+        <a class="row" href="https://franciscoleocadio.vercel.app" target="_blank" rel="noopener">
+          <span class="ico" aria-hidden="true"><svg><use href="#ico-web"></use></svg></span>
+          <span><small>Portafolio</small><span class="val">franciscoleocadio.vercel.app</span></span>
+        </a>
+      </section>
+
+      <section class="qr-panel" aria-label="Portafolio en línea">
+        <div class="qr-chip">
+          <img src="assets/qr-portafolio.png" alt="Código QR del portafolio en línea">
+        </div>
+        <div class="qr-txt">
+          <span class="qr-kicker">Escanea el código</span>
+          <strong>Mira mis proyectos<br>en línea</strong>
+          <span class="qr-url">franciscoleocadio.vercel.app</span>
+        </div>
+      </section>
+
+      <p class="foot"><b>~$</b> stack: HTML · CSS · JS · PHP · MySQL</p>
+    </article>
+  </div>
+
+  <script>
+    // Ajusta la tarjeta al ancho de la pantalla (solo en la vista previa).
+    const card = document.getElementById("tarjeta");
+
+    function ajustar() {
+      if (document.documentElement.classList.contains("export")) return;
+      const ancho = Math.min(window.innerWidth - 32, 640);
+      const escala = Math.min(1, ancho / 1080);
+      card.style.transformOrigin = "top center";
+      card.style.transform = "scale(" + escala + ")";
+      card.style.marginBottom = Math.round(-1920 * (1 - escala)) + "px";
+    }
+
+    ajustar();
+    window.addEventListener("resize", ajustar);
+
+    // Comparte la imagen por WhatsApp con el menú del sistema; si no se puede, abre WhatsApp con el enlace del PNG.
+    document.getElementById("compartir").addEventListener("click", async (event) => {
+      const boton = event.currentTarget;
+      const urlImagen = new URL("assets/tarjeta-digital.png", location.href).href;
+
+      try {
+        const respuesta = await fetch(urlImagen);
+        const blob = await respuesta.blob();
+        const archivo = new File([blob], "tarjeta-francisco-leocadio.png", { type: "image/png" });
+
+        if (navigator.canShare && navigator.canShare({ files: [archivo] })) {
+          await navigator.share({
+            files: [archivo],
+            title: "Francisco Leocadio",
+            text: "Tarjeta digital de Francisco Leocadio, Ingeniero en Sistemas."
+          });
+          return;
+        }
+      } catch (error) {
+        // Continúa con el enlace directo a WhatsApp.
+      }
+
+      window.open("https://wa.me/?text=" + encodeURIComponent(urlImagen), "_blank", "noopener");
+      boton.blur();
+    });
+  </script>
+</body>
+</html>
