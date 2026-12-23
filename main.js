@@ -112,7 +112,7 @@ const proyectos = [
   },
 ];
 
-// Testimonios de clientes. Agrega objetos con { texto, nombre, negocio }.
+// Testimonios de clientes. Agrega objetos con { texto, nombre, negocio, resultado }.
 // Mientras la lista esté vacía, la sección no se muestra en la página.
 const testimonios = [
   {
@@ -120,12 +120,14 @@ const testimonios = [
       "Me siento muy feliz por el trabajo realizado con el Ing. Francisco Leocadio. Honestamente fue un trato de primera, cumplió con los tiempos establecidos y siempre está pendiente a las mejoras y ajustes necesarios en el momento en que son necesarios.",
     nombre: "Michael",
     negocio: "Mundo Inversor RD",
+    resultado: "Cumplió los tiempos y da soporte.",
   },
   {
     texto:
       "Francisco realmente hizo un trabajo excepcional. No tengo ninguna queja de su trabajo y menos de su persona.",
     nombre: "Edward",
     negocio: "Farmacia EDDA Express",
+    resultado: "Trabajo excepcional.",
   },
 ];
 
@@ -277,6 +279,7 @@ function renderTestimonios() {
       (t) => `
       <figure class="panel testimonial">
         <blockquote>“${t.texto}”</blockquote>
+        ${t.resultado ? `<p class="testimonial-resultado"><b>Resultado:</b> ${t.resultado}</p>` : ""}
         <figcaption><b>${t.nombre}</b>${t.negocio ? `<span>${t.negocio}</span>` : ""}</figcaption>
       </figure>
     `
