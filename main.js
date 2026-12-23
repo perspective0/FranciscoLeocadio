@@ -10,7 +10,15 @@ const proyectos = [
       "Plataforma de distribución con catálogo público, carrito y pedidos de clientes. Incluye inventario, logística, flota, finanzas, usuarios con permisos y auditoría de cambios.",
     imagen: "assets/proyectos/distrinac.png",
     tecnologias: ["React", "TypeScript", "Vite", "PHP", "MySQL"],
+    resultado:
+      "El cliente pide en línea y el pedido entra directo al inventario y a la ruta de entrega.",
+    pasos: [
+      "El cliente entra al catálogo y hace su pedido.",
+      "El sistema descuenta inventario y asigna la ruta.",
+      "Finanzas y auditoría registran cada movimiento.",
+    ],
     demo: "",
+    video: "",
   },
   {
     titulo: "ENLÁZATE — Comercio con QR dinámicos",
@@ -20,7 +28,15 @@ const proyectos = [
       "Plataforma para negocios que venden productos físicos y experiencias digitales. Genera tarjetas QR, menús digitales y páginas de negocio, con catálogo, pedidos, control de producción, analítica y gestión del equipo.",
     imagen: "assets/proyectos/enlazate.png",
     tecnologias: ["React", "TypeScript", "Vite", "PHP", "MySQL", "Docker"],
+    resultado:
+      "El negocio imprime un QR y actualiza su menú, catálogo y páginas sin instalar apps.",
+    pasos: [
+      "El negocio crea su página y sus tarjetas QR.",
+      "El cliente escanea y ve el menú o catálogo.",
+      "El pedido llega al equipo y pasa a producción.",
+    ],
     demo: "",
+    video: "",
   },
   {
     titulo: "SaludClick — Citas médicas",
@@ -30,7 +46,15 @@ const proyectos = [
       "Plataforma de citas médicas para pacientes, médicos y secretarias. Permite buscar médicos por especialidad y centro de salud, agendar citas, llevar el historial clínico y emitir recetas digitales, con notificaciones y portal del paciente.",
     imagen: "assets/proyectos/saludclick.png",
     tecnologias: ["Next.js", "TypeScript", "Node.js", "Express", "PostgreSQL"],
+    resultado:
+      "El paciente agenda en minutos y la secretaría ve la cita al instante.",
+    pasos: [
+      "El paciente busca por especialidad o centro de salud.",
+      "Elige horario y recibe la confirmación.",
+      "El médico ve la cita, el historial y emite la receta.",
+    ],
     demo: "",
+    video: "",
   },
   {
     titulo: "Edda — Gestión farmacéutica",
@@ -40,7 +64,15 @@ const proyectos = [
       "Sistema de gestión farmacéutica. Controla inventario, stock bajo, vencimientos y productos vencidos, ventas, créditos, caja, compras, clientes, cotizaciones, facturación NCF y electrónica, reportes, contabilidad y usuarios con permisos.",
     imagen: "assets/proyectos/edda.png",
     tecnologias: ["PHP", "MySQL", "JavaScript", "Bootstrap", "PWA"],
+    resultado:
+      "La farmacia controla vencimientos, stock y facturación electrónica en un solo lugar.",
+    pasos: [
+      "El cajero registra la venta en segundos.",
+      "El inventario y la caja se actualizan.",
+      "Se emite la factura y el reporte del día.",
+    ],
     demo: "",
+    video: "",
   },
   {
     titulo: "Leocadio e-CF — Facturación electrónica",
@@ -50,7 +82,15 @@ const proyectos = [
       "Sistema de facturación electrónica para República Dominicana. Gestiona comprobantes E31 y E32, borradores con cálculo de ITBIS, clientes, secuencias, certificados digitales y el seguimiento de envíos a la DGII.",
     imagen: "assets/proyectos/leocadio-ecf.png",
     tecnologias: ["Laravel", "PHP", "MySQL", "Tailwind CSS", "Docker"],
+    resultado:
+      "Los comprobantes E31 y E32 se crean, firman y envían a la DGII desde el sistema.",
+    pasos: [
+      "Se crea el comprobante E31 o E32.",
+      "Se calculan ITBIS y totales.",
+      "Se firma y se envía a la DGII con seguimiento.",
+    ],
     demo: "",
+    video: "",
   },
   {
     titulo: "InversorRD — Gestión comercial y facturación",
@@ -60,9 +100,21 @@ const proyectos = [
       "Sistema de gestión comercial y facturación electrónica. Maneja clientes, suplidores, facturas, cobros, cotizaciones, caja, inventario, servicios e instalaciones, gastos, contabilidad, reportes 606 y 607, auditoría y usuarios con permisos. Emite comprobantes electrónicos E31 y E32 para la DGII.",
     imagen: "assets/proyectos/inversor-rd.png",
     tecnologias: ["PHP", "MySQL", "JavaScript", "PWA"],
+    resultado:
+      "Ventas, inventario, caja y reportes 606 y 607 en un solo panel, con factura electrónica.",
+    pasos: [
+      "Se registra la venta o la factura.",
+      "El sistema controla caja, inventario y servicios.",
+      "Se emite el comprobante y el reporte 606 o 607.",
+    ],
     demo: "",
+    video: "",
   },
 ];
+
+// Testimonios de clientes. Agrega objetos con { texto, nombre, negocio }.
+// Mientras la lista esté vacía, la sección no se muestra en la página.
+const testimonios = [];
 
 const grid = document.getElementById("proyectos-grid");
 const filtros = document.getElementById("filtros");
@@ -82,10 +134,17 @@ function crearTarjeta(proyecto) {
 
   // Solo se muestra el enlace si el proyecto tiene una demo pública.
   // No hay enlaces al código fuente.
-  const enlaces = proyecto.demo
-    ? `<div class="project-links">
-         <a href="${proyecto.demo}" target="_blank" rel="noopener">Ver demo →</a>
-       </div>`
+  const enlaces = [
+    proyecto.demo
+      ? `<a href="${proyecto.demo}" target="_blank" rel="noopener">Ver demo →</a>`
+      : "",
+    proyecto.video
+      ? `<button class="link-btn" type="button" data-video>Ver recorrido en video →</button>`
+      : "",
+  ].join("");
+
+  const resultado = proyecto.resultado
+    ? `<p class="project-result"><span>Resultado</span>${proyecto.resultado}</p>`
     : "";
 
   card.innerHTML = `
@@ -93,19 +152,25 @@ function crearTarjeta(proyecto) {
       <img src="${proyecto.imagen}" alt="Imagen del proyecto ${proyecto.titulo}" loading="lazy">
       <span class="project-category">${proyecto.categoria}</span>
       <span class="project-year">${proyecto.anio}</span>
-      <span class="media-hint">Ampliar ⤢</span>
+      <span class="media-hint">Ver recorrido ⤢</span>
     </button>
     <div class="project-body">
       <h3>${proyecto.titulo}</h3>
+      ${resultado}
       <p>${proyecto.descripcion}</p>
       <div class="tags">${tags}</div>
-      ${enlaces}
+      ${enlaces ? `<div class="project-links">${enlaces}</div>` : ""}
     </div>
   `;
 
   card.querySelector(".project-media").addEventListener("click", () => {
-    abrirLightbox(proyecto.imagen, `${proyecto.titulo} — ${proyecto.categoria}, ${proyecto.anio}`);
+    abrirLightbox(proyecto);
   });
+
+  const botonVideo = card.querySelector("[data-video]");
+  if (botonVideo) {
+    botonVideo.addEventListener("click", () => abrirLightbox(proyecto));
+  }
 
   return card;
 }
@@ -145,11 +210,32 @@ function crearFiltros() {
   });
 }
 
-/* Lightbox: ampliar la imagen del proyecto */
-function abrirLightbox(src, texto) {
-  lightboxImg.src = src;
-  lightboxImg.alt = texto;
+/* Lightbox: recorrido del proyecto (imagen o video) y sus pasos */
+const lightboxVideo = document.getElementById("lightbox-video");
+const lightboxSteps = document.getElementById("lightbox-steps");
+
+function abrirLightbox(proyecto) {
+  const texto = `${proyecto.titulo} — ${proyecto.categoria}, ${proyecto.anio}`;
+
+  if (proyecto.video) {
+    lightboxImg.hidden = true;
+    lightboxImg.src = "";
+    lightboxVideo.hidden = false;
+    lightboxVideo.src = proyecto.video;
+    lightboxVideo.play().catch(() => {});
+  } else {
+    lightboxVideo.pause();
+    lightboxVideo.hidden = true;
+    lightboxVideo.removeAttribute("src");
+    lightboxImg.hidden = false;
+    lightboxImg.src = proyecto.imagen;
+    lightboxImg.alt = texto;
+  }
+
   lightboxCaption.textContent = texto;
+  lightboxSteps.innerHTML = (proyecto.pasos || [])
+    .map((paso) => `<li>${paso}</li>`)
+    .join("");
   lightbox.hidden = false;
   document.body.style.overflow = "hidden";
 }
@@ -157,7 +243,32 @@ function abrirLightbox(src, texto) {
 function cerrarLightbox() {
   lightbox.hidden = true;
   lightboxImg.src = "";
+  lightboxVideo.pause();
+  lightboxVideo.removeAttribute("src");
   document.body.style.overflow = "";
+}
+
+/* Testimonios: solo se muestran si hay alguno en la lista */
+const testimoniosBox = document.getElementById("testimonios");
+const testimoniosGrid = document.getElementById("testimonios-grid");
+
+function renderTestimonios() {
+  if (!testimonios.length) {
+    testimoniosBox.hidden = true;
+    return;
+  }
+
+  testimoniosBox.hidden = false;
+  testimoniosGrid.innerHTML = testimonios
+    .map(
+      (t) => `
+      <figure class="panel testimonial">
+        <blockquote>“${t.texto}”</blockquote>
+        <figcaption><b>${t.nombre}</b>${t.negocio ? `<span>${t.negocio}</span>` : ""}</figcaption>
+      </figure>
+    `
+    )
+    .join("");
 }
 
 lightbox.addEventListener("click", (e) => {
@@ -291,4 +402,5 @@ document.getElementById("anio").textContent = new Date().getFullYear();
 
 crearFiltros();
 renderProyectos();
+renderTestimonios();
 observarReveals();

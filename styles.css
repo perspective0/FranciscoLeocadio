@@ -714,6 +714,178 @@ code {
   font-family: var(--mono);
 }
 
+/* Servicios */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.2rem;
+}
+
+.service-card {
+  padding: 1.4rem;
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+
+.service-card:hover {
+  border-color: var(--line-strong);
+  transform: translateY(-4px);
+  box-shadow: 0 0 24px rgba(34, 211, 238, 0.14);
+}
+
+.service-card h3 {
+  font-size: 1.05rem;
+  color: var(--cyan);
+  margin-bottom: 0.5rem;
+}
+
+.service-card p {
+  color: var(--muted);
+  font-size: 0.93rem;
+}
+
+/* Resultado del proyecto */
+.project-result {
+  color: var(--text) !important;
+  font-size: 0.9rem !important;
+  border-left: 2px solid var(--cyan);
+  padding-left: 0.7rem;
+}
+
+.project-result span {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  margin-bottom: 0.15rem;
+}
+
+.link-btn {
+  font-family: var(--mono);
+  color: var(--cyan);
+  font-size: 0.84rem;
+  font-weight: 600;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.link-btn:hover {
+  text-shadow: 0 0 12px rgba(34, 211, 238, 0.8);
+}
+
+/* Proceso y confianza */
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 1.2rem;
+}
+
+.process-step {
+  padding: 1.4rem;
+}
+
+.process-num {
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  color: var(--violet);
+  letter-spacing: 0.1em;
+}
+
+.process-step h3 {
+  font-size: 1.02rem;
+  color: var(--cyan);
+  margin: 0.2rem 0 0.5rem;
+}
+
+.process-step p {
+  color: var(--muted);
+  font-size: 0.93rem;
+}
+
+.trust-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.2rem;
+  margin-top: 1.2rem;
+}
+
+.trust-card {
+  padding: 1.4rem;
+}
+
+.trust-card h3 {
+  font-size: 1.02rem;
+  color: var(--cyan);
+  margin-bottom: 0.7rem;
+}
+
+.trust-card ul {
+  list-style: none;
+  display: grid;
+  gap: 0.45rem;
+  color: var(--muted);
+  font-size: 0.93rem;
+}
+
+.trust-card li::before {
+  content: "▹ ";
+  color: var(--cyan);
+}
+
+.testimonials {
+  margin-top: 2rem;
+}
+
+.testimonials[hidden] {
+  display: none;
+}
+
+.testimonials-title {
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  letter-spacing: 0.1em;
+  color: var(--cyan);
+  margin-bottom: 1rem;
+}
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.2rem;
+}
+
+.testimonial {
+  padding: 1.4rem;
+}
+
+.testimonial blockquote {
+  color: var(--text);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.testimonial figcaption {
+  margin-top: 0.9rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  display: grid;
+  gap: 0.15rem;
+}
+
+.testimonial figcaption b {
+  color: var(--cyan);
+  font-weight: 600;
+}
+
+.testimonial figcaption span {
+  color: var(--muted);
+}
+
 /* Habilidades */
 .skills-grid {
   display: grid;
@@ -787,14 +959,15 @@ code {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 48px;
+  gap: 0.55rem;
   height: 48px;
-  padding: 0;
+  padding: 0 1.15rem;
 }
 
 .btn-icon svg {
   width: 22px;
   height: 22px;
+  flex-shrink: 0;
 }
 
 .contact-prompt {
@@ -847,11 +1020,60 @@ code {
   overflow: hidden;
 }
 
-.lightbox img {
+.lightbox img,
+.lightbox video {
   width: 100%;
-  max-height: 75vh;
+  max-height: 68vh;
   object-fit: contain;
   background: #02040a;
+}
+
+.lightbox-steps {
+  padding: 0.9rem 1.1rem 1.1rem;
+  background: rgba(8, 14, 28, 0.75);
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 0.45rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  counter-reset: paso;
+  list-style: none;
+}
+
+.lightbox-steps:empty {
+  display: none;
+}
+
+.lightbox-steps li {
+  counter-increment: paso;
+  padding-left: 1.9rem;
+  position: relative;
+}
+
+.lightbox-steps li::before {
+  content: counter(paso);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: rgba(34, 211, 238, 0.1);
+  color: var(--cyan);
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  display: grid;
+  place-items: center;
+}
+
+.lightbox figure {
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.lightbox figcaption {
+  border-top: 1px solid var(--line);
 }
 
 .lightbox figcaption {
@@ -958,7 +1180,7 @@ code {
   }
 
   .nav-links.open {
-    max-height: 300px;
+    max-height: 420px;
   }
 
   .nav-links a {
