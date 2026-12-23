@@ -114,7 +114,20 @@ const proyectos = [
 
 // Testimonios de clientes. Agrega objetos con { texto, nombre, negocio }.
 // Mientras la lista esté vacía, la sección no se muestra en la página.
-const testimonios = [];
+const testimonios = [
+  {
+    texto:
+      "Me siento muy feliz por el trabajo realizado con el Ing. Francisco Leocadio. Honestamente fue un trato de primera, cumplió con los tiempos establecidos y siempre está pendiente a las mejoras y ajustes necesarios en el momento en que son necesarios.",
+    nombre: "Michael",
+    negocio: "Mundo Inversor RD",
+  },
+  {
+    texto:
+      "Francisco realmente hizo un trabajo excepcional. No tengo ninguna queja de su trabajo y menos de su persona.",
+    nombre: "Edward",
+    negocio: "Farmacia EDDA Express",
+  },
+];
 
 const grid = document.getElementById("proyectos-grid");
 const filtros = document.getElementById("filtros");
